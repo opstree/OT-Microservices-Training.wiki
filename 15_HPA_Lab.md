@@ -131,7 +131,7 @@ kubectl run -it --rm load-generator --image=busybox /bin/sh
 Run this command:-
 
 ```shell
-while true; do wget -q -O- http://empms-attendance:8081/attendance/search; done
+while true; do wget -q -O- http://empms-attendance:8081/attendance/sarch; done
 ```
 
 And wait for 2 to 3 minutes and you will have something like this:-
