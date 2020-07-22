@@ -303,9 +303,13 @@ To watch the changes for deployment
 kubectl get pods -w
 ```
 
+```shell
+kubectl describe pod empms-db-xxx
+```
+
 **In this case, the application is waiting for few minutes for readiness and liveness check to pass and once the status is the success then it deletes the previous version, but if the check is failing it will not live the second version of the image.**
 
-Let's try again by updating the version of the image.
+Let's put MySQL again.
 
 ```yaml
 ---
@@ -313,46 +317,46 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: empms-attendance
-  name: empms-attendance
+    app: empms-db
+  name: empms-db
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: empms-attendance
+      app: empms-db
   template:
     metadata:
       labels:
-        app: empms-attendance
+        app: empms-db
     spec:
       containers:
-      - image: opstree/empms-attendance:2.0
+      - image: opstree/empms-db:1.0
         imagePullPolicy: Always
-        name: empms-attendance
+        name: empms-db
         ports:
-        - containerPort: 8081
-        livenessProbe:
-          httpGet:
-            path: /attendance/healthz
-            port: 8081
-          initialDelaySeconds: 3
-          periodSeconds: 3
-          successThreshold: 1
-          timeoutSeconds: 10
-        readinessProbe:
-          httpGet:
-            path: /attendance/healthz
-            port: 8081
-          initialDelaySeconds: 3
-          periodSeconds: 3
-          successThreshold: 1
-          timeoutSeconds: 10
+        - containerPort: 3306
+```
+
+```yaml
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: empms-db
+spec:
+  type: ClusterIP
+  selector:
+    app: empms-db
+  ports:
+  - protocol: TCP
+    port: 3306
 ```
 
 Create a resource from this manifest.
 
 ```shell
-kubectl apply -f attendance-deployment.yaml
+kubectl apply -f mysql-deployment.yaml
+kubectl apply -f mysql-service.yaml
 ```
 
 Validate the service
@@ -367,3 +371,5 @@ To watch the changes for deployment
 ```shell
 kubectl get pods -w
 ```
+
+**Now if you see, after deploying MySQL, attendance service is up again** 
