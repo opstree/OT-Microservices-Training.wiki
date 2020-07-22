@@ -147,6 +147,10 @@ You can watch it by
 kubectl get pod -w
 ```
 
+```shell
+kubectl describe pod empms-salary-xxx
+```
+
 ## Attendance
 
 #### Deployment Without Probes
