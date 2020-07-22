@@ -115,14 +115,14 @@ kubectl apply -f attendance-hpa.yaml
 Validate it by
 
 ```shell
-kubectl get hpa
+kubectl get hpa -w
 ```
 
 ![](https://github.com/opstree/OT-Microservices-Training/blob/master/static/hpa.png?raw=true)
 
 ## Generate Load and Testing
 
-Let's run a pod with the name `load-generator`
+Open a new tab and run a pod with the name `load-generator`
 
 ```shell
 kubectl run -it --rm load-generator --image=busybox /bin/sh
