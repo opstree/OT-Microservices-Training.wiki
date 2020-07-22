@@ -55,6 +55,40 @@ Verify it by
 kubectl describe ns stark-industry
 ```
 
+**Try to create 15 the pods of attendance application**
+
+```shell
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: empms-attendance
+  name: empms-attendance
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: empms-attendance
+  template:
+    metadata:
+      labels:
+        app: empms-attendance
+    spec:
+      containers:
+      - image: opstree/empms-attendance:2.0
+        imagePullPolicy: Always
+        name: empms-attendance
+        ports:
+        - containerPort: 8081
+        resources:
+          requests:
+            memory: "100Mi"
+            cpu: "10m"
+          limits:
+            memory: "100Mi"
+            cpu: "10m"
+
 ## MySQL
 
 Update MySQL Deployment manifest.
