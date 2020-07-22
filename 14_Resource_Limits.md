@@ -55,9 +55,9 @@ Verify it by
 kubectl describe ns stark-industry
 ```
 
-**Try to create 15 the pods of attendance application**
+**Try to create 10 the pods of attendance application**
 
-```shell
+```yaml
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -66,7 +66,7 @@ metadata:
     app: empms-attendance
   name: empms-attendance
 spec:
-  replicas: 1
+  replicas: 10
   selector:
     matchLabels:
       app: empms-attendance
@@ -88,6 +88,11 @@ spec:
           limits:
             memory: "100Mi"
             cpu: "10m"
+```
+
+```shell
+kubectl apply -f attendance-deployment.yaml
+```
 
 ## MySQL
 
