@@ -65,6 +65,7 @@ metadata:
   labels:
     app: empms-attendance
   name: empms-attendance
+  namespace: stark-industry
 spec:
   replicas: 10
   selector:
