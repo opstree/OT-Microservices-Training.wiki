@@ -102,40 +102,11 @@ kubectl run mysql --image=opstree/empms-db:1.0 --env MYSQL_DATABASE=attendancedb
 kubectl get pods
 ```
 
-#### CP Command
-
-Let's download a dummy SQL file from [here](https://sp.mysqltutorial.org/wp-content/uploads/2018/03/mysqlsampledatabase.zip)
-
-```shell
-unzip mysqlsampledatabase.zip
-```
-
-Once the SQL file is downloaded, we can copy that file to MySQL container
-
-```shell
-kubectl cp mysqlsampledatabase.sql mysql:/tmp/
-```
-
 Let's try to create the table using this SQL file
 
 ```shell
 kubectl exec -it mysql bash
 ```
-
-```shell
-cd /tmp
-mysql -u root -p attendancedb < mysqlsampledatabase.sql
-```
-
-#### Port-Forward Command
-
-Now let's try to access MySQL from localhost
-
-```shell
-kubectl port-forward mysql 3306:3306
-```
-
-Install mysql-client on your local system
 
 Try to connect to MySQL from the host machine
 
