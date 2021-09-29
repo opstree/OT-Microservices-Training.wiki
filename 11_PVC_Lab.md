@@ -14,38 +14,7 @@ What you will not have is various advanced features such as:
 
 ### PVC
 
-First, we need to create the manifest for PV with name `mysql-pv.yaml`
-
-```yaml
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: mysql-volume
-  labels:
-    type: local
-spec:
-  storageClassName: manual
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadWriteOnce
-  hostPath:
-    path: "/mnt/data"
-```
-
-Create the resource in Kubernetes
-
-```shell
-kubectl apply -f mysql-pv.yaml
-```
-
-Verify by listing the pods
-
-```shell
-kubectl get pv
-```
-
-Once the PV is created, we can create the PVC to claim it.
+We can create the PVC to claim it.
 
 ```yaml
 apiVersion: v1
@@ -53,7 +22,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: mysql-volume
 spec:
-  storageClassName: standard
+  storageClassName: gp2
   accessModes:
     - ReadWriteOnce
   resources:
