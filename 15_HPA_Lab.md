@@ -19,7 +19,7 @@ minikube start --extra-config=controller-manager.horizontal-pod-autoscaler-upsca
 minikube addons enable metrics-server
 ```
 
-## Attendance
+## Application
 
 So firstly, we have to give resources and limits because HPA uses them to calculate usage and then scale it.
 
@@ -28,32 +28,27 @@ So firstly, we have to give resources and limits because HPA uses them to calcul
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    app: empms-attendance
-  name: empms-attendance
+  name: php-apache-<name>
 spec:
-  replicas: 1
   selector:
     matchLabels:
-      app: empms-attendance
+      run: php-apache-<name>
+  replicas: 1
   template:
     metadata:
       labels:
-        app: empms-attendance
+        run: php-apache-<name>
     spec:
       containers:
-      - image: opstree/empms-attendance:2.0
-        imagePullPolicy: Always
-        name: empms-attendance
+      - name: php-apache
+        image: k8s.gcr.io/hpa-example
         ports:
-        - containerPort: 8081
+        - containerPort: 80
         resources:
-          requests:
-            memory: "100Mi"
-            cpu: "10m"
           limits:
-            memory: "100Mi"
-            cpu: "10m"
+            cpu: 500m
+          requests:
+            cpu: 200m
 ```
 
 ```shell
@@ -62,17 +57,17 @@ kubectl apply -f attendance-deployment.yaml
 
 ```yaml
 ---
-kind: Service
 apiVersion: v1
+kind: Service
 metadata:
-  name: empms-attendance
+  name: php-apache-<name>
+  labels:
+    run: php-apache-<name>
 spec:
-  type: ClusterIP
-  selector:
-    app: empms-attendance
   ports:
-  - protocol: TCP
-    port: 8081
+  - port: 80
+  selector:
+    run: php-apache
 ```
 
 ```shell
@@ -82,30 +77,18 @@ kubectl apply -f attendance-service.yaml
 Create an HPA manifest for attendance application
 
 ```yaml
-apiVersion: autoscaling/v2beta2
+apiVersion: autoscaling/v1
 kind: HorizontalPodAutoscaler
 metadata:
-  name: empms-attendance-hpa
+  name: php-apache-<name>
 spec:
+  maxReplicas: 10
+  minReplicas: 1
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: empms-attendance
-  minReplicas: 1
-  maxReplicas: 5
-  metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 50
-  - type: Resource
-    resource:
-      name: memory
-      target:
-        type: Utilization 
-        averageUtilization: 50
+    name: php-apache-<name>
+  targetCPUUtilizationPercentage: 50
 ```
 
 ```shell
@@ -131,7 +114,7 @@ kubectl run -it --rm load-generator --image=busybox /bin/sh
 Run this command:-
 
 ```shell
-while true; do wget -q -O- http://empms-attendance:8081/attendance/sarch; done
+while true; do wget -q -O- http://php-apache-<name>; done
 ```
 
 And wait for 2 to 3 minutes and you will have something like this:-
