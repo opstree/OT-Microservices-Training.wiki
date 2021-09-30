@@ -113,4 +113,4 @@ Add this entry in your `/etc/hosts` file.
 172.17.0.3 tony-stark.k8slearning.io
 ```
 
-In case of EKS, use this IP `35.84.216.94` to make `/etc/hosts` entry
+In case of EKS, use this IP `52.13.86.211` to make `/etc/hosts` entry
