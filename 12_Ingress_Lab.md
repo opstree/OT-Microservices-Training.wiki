@@ -45,7 +45,7 @@ spec:
       paths:
       - path: /
         backend:
-          serviceName: empms-frontend
+          serviceName: empms-frontend-<name>
           servicePort: 5000
 ```
 
@@ -77,7 +77,7 @@ spec:
       paths:
       - path: /attendance
         backend:
-          serviceName: empms-gateway
+          serviceName: empms-gateway-<name>
           servicePort: 8080
 ```
 
