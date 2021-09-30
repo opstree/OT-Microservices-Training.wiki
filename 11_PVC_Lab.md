@@ -20,7 +20,7 @@ We can create the PVC to claim it.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: mysql-volume
+  name: mysql-volume-<name>
 spec:
   storageClassName: gp2
   accessModes:
@@ -46,17 +46,17 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: empms-db
-  name: empms-db
+    app: empms-db-<name>
+  name: empms-db-<name>
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: empms-db
+      app: empms-db-<name>
   template:
     metadata:
       labels:
-        app: empms-db
+        app: empms-db-<name>
     spec:
       containers:
       - image: opstree/empms-db:1.0
@@ -73,7 +73,7 @@ spec:
       volumes:
       - name: db-storage
         persistentVolumeClaim:
-          claimName: mysql-volume
+          claimName: mysql-volume-<name>
 ```
 
 Once the manifest is updated, let's apply it.
