@@ -3,7 +3,6 @@
 In this lab we will use HPA to ensure that k8s will take care of scaling and de-scaling of pods of your MS on the basis of CPU & Memory usage :
 
 - Enable autoscaling for Attendance MS with a threshold of 50% avg CPU usage of all instances.
-- Enable autoscaling for Employee MS with a threshold limit of 50% of avg Memory.
 
 By the end of this lab, you will have to be able to deploy your microservices in such a fashion that they can scale up & down on the basis of CPU/memory usages.
 
