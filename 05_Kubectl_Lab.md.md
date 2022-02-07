@@ -42,6 +42,11 @@ sudo mv ./kubectl /usr/local/bin/kubectl
 #### Run Command
 
 ```shell
+kubectl create ns <your-name>
+kubectl config set-context --current --namespace=<your-name>
+```
+
+```shell
 kubectl run elasticsearch --image=opstree/empms-es:1.0 --replicas=1
 ```
 
