@@ -99,7 +99,7 @@ kubectl delete pod elasticsearch
 Now let's try to setup MySQL on Kubernetes with kubectl client
 
 ```shell
-kubectl run mysql --image=opstree/empms-db:1.0 --env MYSQL_DATABASE=attendancedb --replicas=1
+kubectl run mysql --image=opstree/empms-db:1.0 --env MYSQL_DATABASE=attendancedb
 ```
 
 ```shell
