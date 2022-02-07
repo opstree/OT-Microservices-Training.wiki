@@ -47,13 +47,12 @@ kubectl config set-context --current --namespace=<your-name>
 ```
 
 ```shell
-kubectl run elasticsearch --image=opstree/empms-es:1.0 --replicas=1
+kubectl run elasticsearch --image=opstree/empms-es:1.0
 ```
 
 In this command, we are using the run command to create an elasticsearch container on Kubernetes.
 
 - `--image` flag is used to provide the name of the image
-- `--replicas` is the count of container which will run
 
 #### Logs and Get-Command
 
