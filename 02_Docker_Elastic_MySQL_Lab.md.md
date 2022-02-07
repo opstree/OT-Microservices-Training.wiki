@@ -67,27 +67,6 @@ $ docker exec -it mysql bash
 $ mysql -u root -p
 ```
 
-In this step, we are trying to access the shell of the container by using `exec` command.
-
-Download the SQL file from [here](https://sp.mysqltutorial.org/wp-content/uploads/2018/03/mysqlsampledatabase.zip)
-
-```shell
-unzip mysqlsampledatabase.zip
-```
-
-Once the SQL file is downloaded, we can copy that file to MySQL container
-
-```shell
-docker cp mysqlsampledatabase.sql mysql:/tmp
-
-docker exec -it mysql bash
-```
-
-```shell
-cd /tmp
-mysql -u root -ppassword attendancedb < mysqlsampledatabase.sql
-```
-
 - Start/Stop your container and ensure that data will be retained
 
 ```shell
@@ -111,7 +90,7 @@ In this command, we are using `docker login` from cli and then we are using the 
 Now try to remove the MySQL container.
 
 ```shell
-docker rm -f MySQL
+docker rm -f mysql
 ```
 
 You can create the container again and validate if the data still persists or not.
