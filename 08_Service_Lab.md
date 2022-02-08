@@ -322,7 +322,7 @@ spec:
 Now for a new version of deployment, we have to delete the first replicaset.
 
 ```shell
-kubectl delete rs emps-frontend
+kubectl delete rs empms-frontend
 ```
 
 And then create again
