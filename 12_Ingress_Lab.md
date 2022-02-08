@@ -63,7 +63,7 @@ kubectl get ingress
 
 ## Gateway
 
-We have to create ingress manifest for a gateway with name `gateway-ingress.yaml`
+We have to create an ingress manifest for a gateway with the name `gateway-ingress.yaml`
 
 ```yaml
 apiVersion: networking.k8s.io/v1beta1 # for versions before 1.14 use extensions/v1beta1
@@ -113,4 +113,4 @@ Add this entry in your `/etc/hosts` file.
 172.17.0.3 tony-stark.k8slearning.io
 ```
 
-In case of EKS, use this IP `52.13.86.211` to make `/etc/hosts` entry
+**In case of EKS, use this IP `54.191.112.254` to make `/etc/hosts` entry**
