@@ -277,12 +277,3 @@ Create the resource for es
 kubectl apply -f elastic-deployment.yaml
 ```
 
-## Data Validation
-
-Let's try to delete the MySQL pod and see if data persists.
-
-```shell
-kubectl delete pod empms-db-xxxx
-```
-
-If you are using minikube the data will be persisted because we have a single node. But in multi-node Kubernetes, we will lose the data if pod is created on some other node.
