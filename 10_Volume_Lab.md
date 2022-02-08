@@ -45,7 +45,7 @@ spec:
         - name: MYSQL_DATABASE
           value: attendancedb
         volumeMounts:
-        - mountPath: /var/lib/mysql
+        - mountPath: /var/lib/mysql-data
           name: db-storage
       volumes:
         - name: db-storage
