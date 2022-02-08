@@ -285,6 +285,8 @@ Now let's verify the service
 kubectl get svc
 ```
 
+**Note:- In case, we are using `minikube`. This command can be used to get IP of loadbalancer.
+
 ```shell
 minikube service empms-webserver
 ```
