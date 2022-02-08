@@ -179,7 +179,7 @@ kubectl delete pod empms-db-xxxx
 Let's test the connectivity between the pods:-
 
 ```shell
-kubectl exec -it empms-attendance sh
+kubectl exec -it empms-attendance-xxx sh
 ```
 
 ```shell
