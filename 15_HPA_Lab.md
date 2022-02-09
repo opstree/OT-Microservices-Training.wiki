@@ -51,7 +51,7 @@ spec:
 ```
 
 ```shell
-kubectl apply -f attendance-deployment.yaml
+kubectl apply -f hpa.yaml
 ```
 
 ```yaml
@@ -70,7 +70,7 @@ spec:
 ```
 
 ```shell
-kubectl apply -f attendance-service.yaml
+kubectl apply -f hpa-service.yaml
 ```
 
 Create an HPA manifest for attendance application
@@ -91,7 +91,7 @@ spec:
 ```
 
 ```shell
-kubectl apply -f attendance-hpa.yaml
+kubectl apply -f php-hpa.yaml
 ```
 
 Validate it by
