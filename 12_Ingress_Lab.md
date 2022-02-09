@@ -4,9 +4,6 @@
 
 In this lab, we will use ingress to map our internal services to the domain and use a fanout to access our backend. We will have below rules in our ingress:
 - <name>-ems.k8slearning.io -> Frontend
-- <name>-ems.k8slearning.io/attendance -> Attendance service
-- <name>-ems.k8slearning.io/gateway -> Gateway service
-
 By the end of this lab, you will have ingress in place to manage external access.
 
 What you will not have is advanced deployment features such as:
@@ -36,8 +33,6 @@ apiVersion: networking.k8s.io/v1beta1 # for versions before 1.14 use extensions/
 kind: Ingress
 metadata:
   name: frontend-ingress
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   rules:
   - host: tony-stark.k8slearning.io
@@ -53,38 +48,6 @@ Create the frontend ingress resource.
 
 ```shell
 kubectl apply -f frontend-ingress.yaml
-```
-
-Validate the ingress
-
-```shell
-kubectl get ingress
-```
-
-## Gateway
-
-We have to create an ingress manifest for a gateway with the name `gateway-ingress.yaml`
-
-```yaml
-apiVersion: networking.k8s.io/v1beta1 # for versions before 1.14 use extensions/v1beta1
-kind: Ingress
-metadata:
-  name: gateway-ingress
-spec:
-  rules:
-  - host: tony-stark.k8slearning.io
-    http:
-      paths:
-      - path: /attendance
-        backend:
-          serviceName: empms-gateway-<name>
-          servicePort: 8080
-```
-
-Create the gateway ingress resource.
-
-```shell
-kubectl apply -f gateway-ingress.yaml
 ```
 
 Validate the ingress
